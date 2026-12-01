@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presenze</title>
+<meta name="theme-color" content="#f2f2f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Presenze">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- MESE -->
+  <section id="v-mese" class="view active">
+    <header class="nav">
+      <h1>Presenze</h1>
+      <button id="btn-pdf" class="pill">PDF</button>
+    </header>
+    <div class="msel">
+      <button id="m-prev" aria-label="Mese precedente">‹</button>
+      <span id="m-title"></span>
+      <button id="m-next" aria-label="Mese successivo">›</button>
+    </div>
+    <div class="leg">
+      <span><i class="fer"></i>Lun-Ven</span><span><i class="sab"></i>Sabato</span><span><i class="dom"></i>Domenica</span><span><i class="fes"></i>Festivo</span>
+    </div>
+    <div id="m-banner" class="banner" hidden></div>
+    <div id="m-list" class="list"></div>
+    <div class="tot" id="m-tot"></div>
+  </section>
+
+  <!-- RIEPILOGO -->
+  <section id="v-riep" class="view">
+    <header class="nav"><h1>Riepilogo</h1></header>
+    <div class="msel">
+      <button id="y-prev" aria-label="Anno precedente">‹</button>
+      <span id="y-title"></span>
+      <button id="y-next" aria-label="Anno successivo">›</button>
+    </div>
+    <div class="scroll">
+      <div class="grp" id="r-table"></div>
+      <div class="tot" id="r-tot"></div>
+      <p class="hint">Tocca un mese per aprirlo.</p>
+    </div>
+  </section>
+
+  <!-- PARAMETRI -->
+  <section id="v-par" class="view">
+    <header class="nav"><h1>Parametri</h1></header>
+    <div class="scroll">
+      <div class="gh">Anagrafica</div>
+      <div class="grp">
+        <label class="it">Nominativo<input id="p-nome" type="text" autocapitalize="characters"></label>
+      </div>
+      <div class="gh">Retribuzione</div>
+      <div class="grp">
+        <label class="it">Paga giornaliera (€)<input id="p-paga" type="text" inputmode="decimal"></label>
+        <label class="it">Moltiplicatore sabato<input id="p-sab" type="text" inputmode="decimal"></label>
+        <label class="it">Moltiplicatore domenica<input id="p-dom" type="text" inputmode="decimal"></label>
+        <label class="it">Moltiplicatore festivi<input id="p-fes" type="text" inputmode="decimal"></label>
+      </div>
+      <p class="hint">I parametri valgono per i mesi che inizi a compilare da ora. Un mese già compilato conserva i suoi: per aggiornarlo usa il pulsante che compare nella schermata del mese.<br>Se un festivo cade di domenica si applica il moltiplicatore della domenica.</p>
+      <div class="gh">Dati</div>
+      <button class="btn s" id="b-export">Esporta backup</button>
+      <button class="btn s" id="b-import">Importa backup</button>
+      <input type="file" id="f-import" accept=".json,application/json" hidden>
+      <p class="hint">I dati sono salvati solo su questo iPhone. Esporta un backup ogni tanto (ad esempio su File o via email): serve se cambi telefono o se Safari cancella i dati.</p>
+      <p class="hint" id="ver"></p>
+    </div>
+  </section>
+
+  <nav class="tab">
+    <button data-v="v-mese" class="a"><b>📅</b>Mese</button>
+    <button data-v="v-riep"><b>📊</b>Riepilogo</button>
+    <button data-v="v-par"><b>⚙️</b>Parametri</button>
+  </nav>
+</div>
+<div id="toast" hidden></div>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
